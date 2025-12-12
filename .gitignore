@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.env
+env/
+venv/
+.DS_Store
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+*.log
+.idea/
+.vscode/
+docker-compose.yml
+*.sqlite3
+*.tar.gz

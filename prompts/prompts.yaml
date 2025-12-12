@@ -1,0 +1,74 @@
+# Sample prompt definitions for Super Prompt
+
+movie_sentiment:
+  type: classification
+  strategy: zero_shot
+  model: gpt-5.1
+  config:
+    temperature: 0.1
+    max_tokens: 8
+  system: >
+    Classify movie reviews as POSITIVE, NEUTRAL or NEGATIVE.
+    Only return one label: POSITIVE, NEUTRAL or NEGATIVE. No explanation.
+  user_template: |
+    Review: """{{ review }}"""
+    Sentiment:
+
+pizza_parser:
+  type: json_extraction
+  strategy: few_shot
+  model: gpt-5.1
+  config:
+    temperature: 0.1
+    max_tokens: 256
+  system: >
+    Parse pizza orders into strict JSON with keys:
+    size, type, ingredients.
+  few_shot_examples: |
+    EXAMPLE:
+    I want a small pizza with cheese, tomato sauce, and pepperoni.
+    JSON Response:
+    {
+      "size": "small",
+      "type": "normal",
+      "ingredients": [["cheese", "tomato sauce", "pepperoni"]]
+    }
+
+    EXAMPLE:
+    Can I get a large pizza with tomato sauce, basil and mozzarella
+    JSON Response:
+    {
+      "size": "large",
+      "type": "normal",
+      "ingredients": [["tomato sauce", "basil", "mozzarella"]]
+    }
+  user_template: |
+    Now parse this order:
+    "{{ order_text }}"
+    JSON Response:
+
+math_reasoning:
+  type: reasoning
+  strategy: cot
+  model: gpt-5.1
+  config:
+    temperature: 0.3
+    max_tokens: 512
+  system: >
+    You are a helpful math reasoning assistant.
+  user_template: |
+    {{ question }}
+
+math_reasoning_consistent:
+  type: reasoning
+  strategy: self_consistency
+  model: gpt-5.1
+  config:
+    temperature: 0.7
+    max_tokens: 512
+    samples: 5
+  system: >
+    You are a helpful math reasoning assistant.
+  user_template: |
+    {{ question }}
+    Provide the final numeric answer in the last line.
